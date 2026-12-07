@@ -1,0 +1,153 @@
+.page {
+  padding-bottom: clamp(3rem, 8vw, 6rem);
+}
+
+.panel {
+  width: min(100%, 46rem);
+  padding: clamp(1rem, 4vw, 2rem);
+  border: 1px solid var(--line);
+  border-radius: .55rem;
+  background: var(--paper);
+}
+
+.fields {
+  display: grid;
+  gap: 1rem;
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.field {
+  display: grid;
+  gap: .3rem;
+  min-width: 0;
+  font-weight: 650;
+}
+
+.field :is(input, select) {
+  width: 100%;
+  min-height: 3rem;
+  padding: .55rem .7rem;
+  border: 1px solid #777;
+  border-radius: .35rem;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 1rem/1.4 var(--sans);
+}
+
+.field :is(input, select):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.field :is(input, select):disabled {
+  border-color: var(--line);
+  background: var(--surface);
+  color: var(--muted);
+}
+
+.fields button {
+  justify-self: start;
+  cursor: pointer;
+}
+
+.fields button:disabled {
+  cursor: default;
+  opacity: .65;
+  transform: none;
+}
+
+.availability {
+  color: var(--muted);
+}
+
+.availability p:not(:empty) {
+  margin-top: .25rem;
+}
+
+.textButton {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
+.error {
+  color: #8b2424;
+  font-weight: 650;
+}
+
+.help {
+  margin-top: 1rem;
+  color: var(--muted);
+}
+
+.details {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .85rem 1rem;
+  margin-block: 1rem 1.25rem;
+}
+
+.details dt {
+  color: var(--muted);
+  font-weight: 650;
+}
+
+.details dd,
+.appointment p {
+  overflow-wrap: anywhere;
+}
+
+.ownerToolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+  max-width: 53rem;
+  margin-bottom: 1rem;
+  color: var(--muted);
+}
+
+.appointments {
+  display: grid;
+  gap: .75rem;
+  max-width: 53rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.appointment {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: .75rem 1rem;
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: .55rem;
+}
+
+.appointment h2 {
+  margin-bottom: .3rem;
+  font-size: 1.4rem;
+}
+
+@media (max-width: 540px) {
+  .columns,
+  .appointment,
+  .details {
+    grid-template-columns: 1fr;
+  }
+}

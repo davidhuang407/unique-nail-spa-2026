@@ -1,35 +1,23 @@
 import type { Metadata } from 'next'
-import { Inter } from 'next/font/google'
+import SiteMetrics from './componets/SiteMetrics'
+import Header from './componets/header'
+import Footer from './componets/Footer'
 import './globals.css'
-import { Footer, Header } from '@/app/componets'
-import { Analytics } from '@vercel/analytics/react';
-import { SpeedInsights } from "@vercel/speed-insights/next"
-
-
-const inter = Inter({ subsets: ['latin'] })
 
 export const metadata: Metadata = {
-  title: 'Unique Nail Spa',
-  description: 'A Nail Salon where you ',
+  title: { default: 'Unique Nail Spa | Brightwaters, NY', template: '%s | Unique Nail Spa' },
+  description: 'Explore manicures, spa pedicures, gel, dip powder, and custom nail art at Unique Nail Spa in Brightwaters, New York.',
 }
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode
-}) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html>
+    <html lang="en">
       <body>
-        <div className='flex flex-col'>
-          <Header />
-          <main className='flex flex-grow'>
-            {children}
-            <Analytics />
-            <SpeedInsights/>
-          </main>
-          <Footer />
-        </div>
+        <a className="skip-link" href="#main-content">Skip to content</a>
+        <Header />
+        <main id="main-content" tabIndex={-1}>{children}</main>
+        <Footer />
+        <SiteMetrics />
       </body>
     </html>
   )

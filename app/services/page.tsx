@@ -1,145 +1,63 @@
-import React from 'react'
-import { manicureService, pedicureService1,pedicureService2, mostPopular, combination, nails, waxing1, waxing2 } from '../../constant/constant'
+import type { Metadata } from 'next'
 import Image from 'next/image'
-import { ServiceCard, SmallServiceScreen } from '../componets/index'
-import Link from 'next/link'
+import { manicureService, mostPopular, nails, pedicureService1, pedicureService2, waxing1, waxing2 } from '@/constant/constant'
+import { salon } from '@/constant/salon'
+import type { Service } from '@/type'
 
-const Page = () => {
+export const metadata: Metadata = { title: 'Services & pricing' }
+
+const categories = [
+  { id: 'manicures', title: 'Manicures', image: '/manicure.jpeg', alt: 'A manicure treatment at a nail table', services: manicureService },
+  { id: 'pedicures', title: 'Spa pedicures', image: '/pedicure.jpeg', alt: 'Freshly polished toes with pedicure tools', services: [...pedicureService1, ...pedicureService2] },
+  { id: 'add-ons', title: 'Nail add-ons', image: '/galleryPics/nail13.jpg', alt: 'Sheer pink nail art with white accents', services: nails },
+  { id: 'waxing', title: 'Waxing', image: '/waxing.jpeg', alt: 'A technician applying wax during a leg treatment', services: [...waxing1, ...waxing2] },
+]
+
+function Prices({ services }: { services: Service[] }) {
+  const unique = new Map(services.map(({ service, price }) => [service.trim(), price]))
   return (
-    <div className='py-12'>
-      <div className='block md:hidden px-12'>
-        <section className='header pb-8'>
-          <div className="relative">
-            <Image
-              width={2500}
-              height={1000} // Adjust this value as needed
-              src="/servicePic.jpeg"
-              alt="service section pic"
-              className='object-cover object-center h-120'
-            />
-            <div className='absolute inset-0 flex items-center justify-center text-center outline-8 text-white text-4xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl break-words p-6 sm:p-60'>
-              Bringing fashion to your fingertips.
+    <dl className="price-list">
+      {Array.from(unique, ([service, price]) => (
+        <div className="price-row" key={service}>
+          <dt>{service}</dt>
+          <dd>{String(price).split('-').map((amount) => '$' + amount).join('–')}</dd>
+        </div>
+      ))}
+    </dl>
+  )
+}
+
+export default function Services() {
+  return (
+    <div className="shell">
+      <section className="page-heading">
+        <p className="eyebrow">Services &amp; pricing</p>
+        <h1>Make it your own.</h1>
+        <p>Find your finish, choose a spa treatment, or add a detail that makes the look yours.</p>
+        <nav className="category-nav" aria-label="Browse service categories">
+          {categories.map(({ id, title }) => <a href={'#' + id} key={id}>{title}</a>)}
+        </nav>
+      </section>
+      <section className="popular-menu" aria-labelledby="popular-title">
+        <h2 id="popular-title">Most requested</h2>
+        <Prices services={mostPopular} />
+      </section>
+      <div className="service-menu">
+        {categories.map(({ id, title, image, alt, services }) => (
+          <section id={id} key={id} className="menu-section">
+            <div className="menu-photo">
+              <Image src={image} alt={alt} fill sizes="(max-width: 820px) 100vw, 36vw" />
             </div>
-          </div>
-        </section>
-        <SmallServiceScreen />
+            <div className="menu-copy">
+              <h2>{title}</h2>
+              <Prices services={services} />
+            </div>
+          </section>
+        ))}
       </div>
-
-      <div className='hidden md:flex flex-col justify-center  md:px-20 lg:px-50'>
-        <section className='header pb-8'>
-          <div className="relative">
-            <Image
-              width={2500}
-              height={1000} // Adjust this value as needed
-              src="/servicePic.jpeg"
-              alt="service section pic"
-              className='object-cover object-center h-120'
-
-            />
-            <div className='absolute inset-0 flex items-center justify-center text-center outline-4 text-white text-4xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl break-words p-6 sm:p-60'>
-              Bringing fashion to your fingertips.
-            </div>
-          </div>
-          <div  className='underline py-4 text-center text-xl sm:text-xl md:text-2xl lg;text-3xl '>
-            <Link href={'/gallery'}>              
-              Check out out latest work
-            </Link>
-            </div>
-        </section>
-        <section className='flex flex-col popular-option items-center w-full'>
-          <div className='w-full text-center'>
-            <h1 className='text-5xl'>Popular Options</h1>
-            <hr className="border-t border-black my-4" />
-          </div>
-
-          <div className='flex flex-row text-center pt-6 w-full'>
-            <div className='w-full'>
-              <h1 className='text-3xl'>Most Requested</h1>
-              <ServiceCard serviceList={mostPopular} />
-            </div>
-            {/* <div className='w-1/2'>
-              <h1 className='text-3xl' >Popular Combination</h1>
-              <ServiceCard serviceList={combination} />
-            </div> */}
-          </div>
-
-        </section>
-
-        <section className='manicure py-6'>
-          <div className='w-full text-center'>
-            <h1 className='text-5xl'>Manicure</h1>
-            <hr className="border-t border-black my-4" />
-          </div>
-          <div className='flex flex-row items-center'>
-            <Image
-              width={800}
-              height={500} // Adjust this value as needed
-              src="/manicure.jpeg"
-              alt="pedicure"
-              className='w-1/2'
-            />
-            <div className='w-1/2 flex justify-center'>
-              <div>
-                <h1 className='text-3xl'>Service</h1>
-                <ServiceCard serviceList={manicureService} />
-              </div>
-              <div>
-                <h1 className='text-3xl' >Add On</h1>
-                <ServiceCard serviceList={nails} />
-              </div>
-            </div>
-          </div>
-        </section>
-        <section className='pedicure py-6'>
-          <div className='w-full text-center'>
-            <h1 className='text-5xl'>Pedicure</h1>
-            <hr className="border-t border-black my-4" />
-          </div>
-          <div className='flex flex-row items-center'>
-            <div className='w-1/2 flex justify-center'>
-              <div className='px-2'>
-                <ServiceCard serviceList={pedicureService1} />
-              </div>
-              <div className='px-2'>
-                <ServiceCard serviceList={pedicureService2} />
-              </div>
-            </div>
-
-            <Image
-              width={800}
-              height={500} // Adjust this value as needed
-              src="/pedicure.jpeg"
-              alt="pedicure"
-              className='w-1/2'
-            />
-          </div>
-        </section>
-        <section className='manicure py-6'>
-          <div className='w-full text-center'>
-            <h1 className='text-5xl'>Waxing</h1>
-            <hr className="border-t border-black my-4" />
-          </div>
-          <div className='flex flex-row items-center'>
-            <Image
-              width={800}
-              height={500} // Adjust this value as needed
-              src="/waxing.jpeg"
-              alt="waxing"
-              className='w-1/2'
-            />
-            <div className='w-1/2 flex justify-center'>
-              <div className='px-6'>
-                <ServiceCard serviceList={waxing1} />
-              </div>
-              <div className='px-6'>
-                <ServiceCard serviceList={waxing2} />
-              </div>
-            </div>
-          </div>
-        </section>
+      <div className="center-action">
+        <a href={salon.phoneHref} className="button button-primary">Call the salon</a>
       </div>
     </div>
   )
 }
-
-export default Page

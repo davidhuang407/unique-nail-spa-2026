@@ -101,7 +101,7 @@ export const manicureService : Service[] = [
         price: "55"
     }
     , {
-        service: "UV Gel Fullset",
+        service: "UV Gel Full Set",
         price: `65-75`
     }
     , {
@@ -120,7 +120,7 @@ export const nails : Service[] = [
         price: "5"
     },
     {
-        service: "Shinning Buff",
+        service: "Shine Buff",
         price: "5"
     },
     {
@@ -208,7 +208,7 @@ export const waxing2 : Service[] = [
         price: "25"
     },
     {
-        service: "Brazillian",
+        service: "Brazilian",
         price: "40"
     },
     {
@@ -232,7 +232,7 @@ export const pedicureService1 = [
         price: "25",
     },
     {
-        service: "Speical Pedicure",
+        service: "Special Pedicure",
         price: "35",
     },
     {
@@ -266,11 +266,11 @@ export const pedicureService2: Service[]  = [
         price: "65"
     },
     {
-        service: "Honey  Spa Pedicure",
+        service: "Honey Spa Pedicure",
         price: "80"
     }
     , {
-        service: "Slikey Milk Spa Pedicure",
+        service: "Silky Milk Spa Pedicure",
         price: "80"
     }
 ]
@@ -278,7 +278,7 @@ export const pedicureService2: Service[]  = [
 
 export const mostPopular : Service[] = [
     {
-        service: "UV Gel Fullset",
+        service: "UV Gel Full Set",
         price: `65-75`
     },
     {

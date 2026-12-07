@@ -1,120 +1,111 @@
-'use client'
-import React from 'react'
 import Image from 'next/image'
-import { clientReviews, journyPic } from '../constant/constant'
-import ReviewList from './componets/Review'
-import { Review } from '@/type'
-import { PhotoList } from './componets'
+import Link from 'next/link'
+import { clientReviews } from '@/constant/constant'
+import { salon } from '@/constant/salon'
 
-const Page = () => {
+const treatments = [
+  { name: 'Manicures', description: 'From a clean classic finish to glossy gel and dip powder.', image: '/manicure2.png', alt: 'Manicure tools beside hands with pink polish', href: '/services#manicures' },
+  { name: 'Spa pedicures', description: 'Take a moment for yourself with a classic or specialty spa pedicure.', image: '/pedicure.jpeg', alt: 'Pedicure essentials beside freshly polished toes', href: '/services#pedicures' },
+  { name: 'Custom nail art', description: 'Bring your inspiration for French tips, chrome, or hand-painted details.', image: '/galleryPics/nail24.jpg', alt: 'Hand-painted nail art in cream, blush, and gold', href: '/gallery' },
+]
+
+const featuredLooks = [
+  { image: '/galleryPics/nail13.jpg', alt: 'Sheer pink almond nails with fine white accents' },
+  { image: '/galleryPics/nail17.jpg', alt: 'Glossy red nails with contrasting white nail art' },
+  { image: '/galleryPics/nail7.jpg', alt: 'Pastel blue and pink nails with delicate patterns' },
+  { image: '/galleryPics/nail18.jpg', alt: 'Shimmery lavender almond nails' },
+]
+
+const testimonial = clientReviews[0]
+const reviewExcerpt = testimonial.review.replace(/^"|"$/g, '').split('. ')[1] + '.'
+
+export default function Home() {
   return (
-    <main className='flex flex-col'>
-      <section className='pt-12 pb-24 px-6 sm:px-24 flex-grow'>
-        <div className="relative">
+    <>
+      <section className="shell hero" aria-labelledby="hero-title">
+        <div className="hero-copy">
+          <p className="eyebrow">Nail studio in {salon.town}</p>
+          <h1 id="hero-title">Good nails.<br /><em>Better mood.</em></h1>
+          <p className="hero-description">Manicures, spa pedicures, and nail art made for whatever mood you’re in.</p>
+          <div className="actions">
+            <Link href="/services" className="button button-primary">Explore services</Link>
+            <a href={salon.phoneHref} className="button button-outline">Call the salon</a>
+          </div>
+        </div>
+        <div className="hero-photo">
           <Image
-            width={2500}
-            height={1000} // Adjust this value as needed
             src="/main-section-img.jpeg"
-            alt="main section pic"
-            className='object-cover object-center h-128'
-
+            alt="Two hands showing a glossy manicure with colorful nail art"
+            fill
+            priority
+            sizes="(max-width: 820px) 100vw, 55vw"
           />
-          <div className='absolute inset-0 flex flex-col items-center justify-center'>
-            <div className=' text-center text-black text-4xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl break-words p-6 sm:px-60 sm:pt-60'>
-              Not Your Average Nail Salon.
+        </div>
+      </section>
+
+      <section className="section shell" aria-labelledby="services-title">
+        <div className="section-heading">
+          <div>
+            <p className="eyebrow">Services</p>
+            <h2 id="services-title">Find your next look.</h2>
+          </div>
+          <Link className="text-link" href="/services">View menu &amp; prices</Link>
+        </div>
+        <div className="treatment-grid">
+          {treatments.map(({ name, description, image, alt, href }) => (
+            <Link href={href} key={name} className="treatment-card">
+              <div className="treatment-image">
+                <Image src={image} alt={alt} fill sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, 33vw" />
+              </div>
+              <div className="treatment-copy">
+                <h3>{name}</h3>
+                <p>{description}</p>
+              </div>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      <section className="gallery-band" aria-labelledby="work-title">
+        <div className="section shell">
+          <div className="section-heading">
+            <div>
+              <p className="eyebrow">From the studio</p>
+              <h2 id="work-title">The nail edit.</h2>
             </div>
-         
-              <a className=" mt-8 hover:text-white hover:bg-black border-black border-2 px-4 sm:px-12 py-6 " href="tel:+16319681888">
-              <button className="text-base md:text-2xl lg:text-3xl">
-              CALL US TODAY
-                </button>
-              </a>
-            
+            <Link className="text-link" href="/gallery">See the full gallery</Link>
           </div>
-        </div>
-      </section>
-      <section className='flex flex-col md:flex-row justify-between items-center pb-24 px-6 sm:px-24'>
-        <div className='md:w-1/2'>
-          <Image
-            width={800}
-            height={500} // Adjust this value as needed
-            src="/manicure2.png"
-            alt="manicure"
-          />
-        </div>
-        <div className='flex flex-col justify-center items-center text-center md:w-1/2 pt-24 sm:pt-0 py-8 md:px-4'>
-          <h3 className='text-xl md:text-xl lg:text-lg xl:text-2xl'>
-            ULTIMATE RELAXATION
-          </h3>
-          <h1 className='text-4xl md:text-4xl lg:text-4xl xl:text-6xl py-4 '>
-            Manicure Treatment
-          </h1>
-          <div className='text-base lg:text-xl xl:text-2xl w-full lg:w-1/2 text-center'>
-            Classic Manicure | Gel Manicure | French Manicure | Nail Art & More!
+          <div className="look-grid">
+            {featuredLooks.map(({ image, alt }) => (
+              <Link href="/gallery" className="look-image" key={image}>
+                <Image src={image} alt={alt} fill sizes="(max-width: 600px) 50vw, 25vw" />
+              </Link>
+            ))}
           </div>
         </div>
       </section>
 
-      <section className='flex flex-col md:flex-row  justify-between items-center pb-24 px-6 sm:px-24'>
-        <div className='md:hidden md:w-1/2'>
-          <Image
-            width={800}
-            height={500} // Adjust this value as needed
-            src="/pedicure.jpeg"
-            alt="pedicure"
-          />
-        </div>
-        <div className='flex flex-col justify-center items-center text-center md:w-1/2 py-8 pt-24 md:px-4'>
-          <h3 className='text-xl md:text-xl lg:text-lg xl:text-2xl'>
-            Explore the Possibility
-          </h3>
-          <h1 className='text-3xl lg:text-4xl xl:text-6xl py-4 '>
-            Pedicure Treatment
-          </h1>
-          <div className='text-lg lg:text-lg xl:text-2xl w-full lg:w-1/2 text-center'>
-            Classic Pedicure | Gel Manicure | French Manicure | Nail Art & More!
+      <section className="section shell review-band" aria-labelledby="review-title">
+        <h2 className="eyebrow" id="review-title">Kind words from a client</h2>
+        <figure>
+          <blockquote>“{reviewExcerpt}”</blockquote>
+          <figcaption>{testimonial.name}</figcaption>
+        </figure>
+      </section>
+
+      <section className="visit-band">
+        <div className="shell visit-inner">
+          <div>
+            <p className="eyebrow">{salon.town}</p>
+            <h2>See you at the salon.</h2>
+            <p>{salon.address}, {salon.cityLine}</p>
+          </div>
+          <div className="actions">
+            <a className="button button-primary" href={salon.directions}>Get directions</a>
+            <Link className="button button-outline" href="/contact">Hours &amp; contact</Link>
           </div>
         </div>
-        <div className='hidden md:block md:w-1/2'>
-          <Image
-            width={800}
-            height={500} // Adjust this value as needed
-            src="/pedicure.jpeg"
-            alt="pedicure"
-          />
-        </div>
       </section>
-      <section className='flex flex-col items-center justify-center bg-zinc-800 text-white h-96'>
-        <h1 className='text-center text-4xl sm:text-5xl md:text-5xl lg:text-7xl xl:text-7xl'>
-          Treat yourself, today. <br />
-          Call us for your next appointment
-        </h1>
-        <a className="mt-8 hover:text-black hover:bg-white border-white border-2 px-12 py-6 " href="tel:+16319681888">
-              <button className="text-xl md:text-3xl lg:text-4xl">
-                CALL US TODAY
-                </button>
-              </a>
-      </section>
-      <section className='py-24 px-3 sm:px-24'>
-        <div className='text-3xl sm:text-4xl md:text-5xl lg:text-6xl text-center pb-12'>
-          Join this journey with us
-        </div>
-        <PhotoList pictures={journyPic} />
-      </section>
-      <section className='clinet-review bg-gray-400 pb-16'>
-        <h1 className="text-4xl text-center pt-12">Our Testimony</h1>
-        <div className='px-12'>
-          <ul className='flex flex-wrap -mx-4'>
-            {clientReviews.map((review: Review, index: number) => (
-              <li key={index} className='w-full md:w-1/2 px-4'>
-                <ReviewList review={review} />
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-    </main>
+    </>
   )
 }
-
-export default Page

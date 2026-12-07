@@ -1,81 +1,41 @@
-import React from 'react'
-import Image from 'next/image'
 import Link from 'next/link'
+import { navigation, salon } from '@/constant/salon'
 
-const Footer = () => {
+export default function Footer() {
   return (
-    <footer className='flex flex-col text-black-100 mt-5 border-t border-gray-100 px-4 sm:px-24'>
-    <div className='flex max-md:flex-col px-6 py-10 justify-between gap-5 sm:pe-16'>
-        <div className='flex flex-col justify-start items-start gap-6 py-4'>
-          <h1 className=' text-xl sm:text-2xl md:text-3xl lg:text-4xl xl:text-5xl'>
-            STAY IN TOUCH
-          </h1>
-          <p className='text-base text-gray-700'>
-            Unique Nail Spa<br />
-            All right reserved &copy;
-          </p>
+    <footer className="site-footer">
+      <div className="shell footer-grid">
+        <div>
+          <Link href="/" className="wordmark">
+            <span className="brand-mark" aria-hidden="true">U</span>
+            <span>{salon.name}</span>
+          </Link>
+          <address>
+            <a href={salon.directions}>{salon.address}<br />{salon.cityLine}</a>
+          </address>
         </div>
-        <div className='flex flex-col justify-between py-4'>
-          <div className='text-l sm:text-xl md:text-2xl lg:text-3xl xl:text-4xl'>
-            QUESTIONS?
-          </div>
-          <div className="text-sm sm:text-base md:text-lg lg:text-xl xl:text-2xl underline text-gray-400">
-            <Link href="/contact">
-              Contact Us
-            </Link>
-          </div>
-          <div className='flex flex-row py-4'>
-            <Link className='pe-3' href="https://www.instagram.com/uniquenail_brightwater/"  target='_blank'>
-              <Image
-                src="/instagram.png"
-                width={40}
-                height={40}
-                alt="instagram logo"
-              />
-            </Link>
-
-            <Link href="https://www.facebook.com/UniqueNail7N/"  target='_blank'>
-              <Image
-                src="/facebook.png"
-                width={40}
-                height={40}
-                alt="facebook logo"
-              />
-            </Link>
-          </div>
-
+        <div>
+          <h2>Explore</h2>
+          <nav className="footer-links" aria-label="Footer navigation">
+            {navigation.map(({ href, label }) => <Link key={href} href={href}>{label}</Link>)}
+          </nav>
         </div>
-
-        <div className='flex flex-col justify-between py-4'>
-          <div className="text-sm sm:text-base md:text-lg lg:text-xl xl:text-2xl">
-            <Link href="/about">
-              ABOUT
-            </Link>
-          </div>
-          <div className="text-sm sm:text-base md:text-lg lg:text-xl xl:text-2xl underline text-gray-400">
-            <Link href="/about">
-              SERVICES
-            </Link>
-          </div>
-          <div className="text-sm sm:text-base md:text-lg lg:text-xl xl:text-2xl ">
-            TEAM
+        <div>
+          <h2>Get in touch</h2>
+          <div className="footer-links">
+            <a href={salon.phoneHref}>{salon.phone}</a>
+            <a href={salon.instagram}>Instagram</a>
+            <a href={salon.facebook}>Facebook</a>
           </div>
         </div>
-
-        <div className='flex flex-col justify-between py-4'>
-          <div className="text-sm sm:text-base md:text-lg lg:text-xl xl:text-2xl">
-            OUR APPROACH
-          </div>
-          <div className="text-sm sm:text-base md:text-lg lg:text-xl xl:text-2xl underline text-gray-400">
-            BOOK NOW
-          </div>
-          <div className="text-sm sm:text-base md:text-lg lg:text-xl xl:text-2xl">
-            GET STARTED
+        <div>
+          <h2>Salon hours</h2>
+          <div className="footer-links">
+            {salon.hours.map(({ days, times }) => <p key={days}>{days}<br />{times}</p>)}
           </div>
         </div>
       </div>
+      <div className="shell footer-bottom">© {new Date().getFullYear()} {salon.name}</div>
     </footer>
   )
 }
-
-export default Footer
