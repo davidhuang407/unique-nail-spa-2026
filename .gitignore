@@ -35,5 +35,5 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-# Local appointment database and SQLite sidecar files
+# Local data (old test database)
 /.data/

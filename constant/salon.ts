@@ -1,6 +1,6 @@
 export const salonBusinessHours = {
   weekday: { open: 570, close: 1140 },
-  sunday: { open: 540, close: 1080 },
+  sunday: { open: 570, close: 1080 },
 }
 
 const businessTime = new Intl.DateTimeFormat('en-US', {
@@ -37,5 +37,4 @@ export const navigation = [
   { href: '/gallery', label: 'Gallery' },
   { href: '/about', label: 'About' },
   { href: '/contact', label: 'Visit us' },
-  { href: '/book', label: 'Book online' },
 ]

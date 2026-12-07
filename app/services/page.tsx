@@ -34,6 +34,7 @@ export default function Services() {
         <p className="eyebrow">Services &amp; pricing</p>
         <h1>Make it your own.</h1>
         <p>Find your finish, choose a spa treatment, or add a detail that makes the look yours.</p>
+        <div className="actions"><a className="button button-primary" href={salon.phoneHref}>Call {salon.phone}</a></div>
         <nav className="category-nav" aria-label="Browse service categories">
           {categories.map(({ id, title }) => <a href={'#' + id} key={id}>{title}</a>)}
         </nav>
@@ -56,7 +57,7 @@ export default function Services() {
         ))}
       </div>
       <div className="center-action">
-        <a href={salon.phoneHref} className="button button-primary">Call the salon</a>
+        <a href={salon.phoneHref} className="button button-primary">Call {salon.phone}</a>
       </div>
     </div>
   )

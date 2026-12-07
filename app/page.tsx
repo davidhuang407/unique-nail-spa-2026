@@ -1,6 +1,9 @@
 import Image from 'next/image'
 import Link from 'next/link'
-import { clientReviews } from '@/constant/constant'
+import ReviewCarousel from './componets/ReviewCarousel'
+import OpenStatus from './componets/OpenStatus'
+import WhenYouCall from './componets/WhenYouCall'
+import { reviews } from '@/constant/reviews'
 import { salon } from '@/constant/salon'
 
 const treatments = [
@@ -16,9 +19,6 @@ const featuredLooks = [
   { image: '/galleryPics/nail18.jpg', alt: 'Shimmery lavender almond nails' },
 ]
 
-const testimonial = clientReviews[0]
-const reviewExcerpt = testimonial.review.replace(/^"|"$/g, '').split('. ')[1] + '.'
-
 export default function Home() {
   return (
     <>
@@ -28,9 +28,10 @@ export default function Home() {
           <h1 id="hero-title">Good nails.<br /><em>Better mood.</em></h1>
           <p className="hero-description">Manicures, spa pedicures, and nail art made for whatever mood you’re in.</p>
           <div className="actions">
-            <Link href="/services" className="button button-primary">Explore services</Link>
-            <a href={salon.phoneHref} className="button button-outline">Call the salon</a>
+            <a href={salon.phoneHref} className="button button-primary">Call {salon.phone}</a>
+            <Link href="/services" className="button button-outline">Explore services</Link>
           </div>
+          <OpenStatus />
         </div>
         <div className="hero-photo">
           <Image
@@ -86,11 +87,11 @@ export default function Home() {
       </section>
 
       <section className="section shell review-band" aria-labelledby="review-title">
-        <h2 className="eyebrow" id="review-title">Kind words from a client</h2>
-        <figure>
-          <blockquote>“{reviewExcerpt}”</blockquote>
-          <figcaption>{testimonial.name}</figcaption>
-        </figure>
+        <h2 className="eyebrow" id="review-title">Kind words from our clients</h2>
+        <ReviewCarousel reviews={reviews} />
+        <div className="actions review-cta">
+          <a className="button button-primary" href={salon.phoneHref}>Call {salon.phone}</a>
+        </div>
       </section>
 
       <section className="visit-band">
@@ -99,10 +100,16 @@ export default function Home() {
             <p className="eyebrow">{salon.town}</p>
             <h2>See you at the salon.</h2>
             <p>{salon.address}, {salon.cityLine}</p>
+            <WhenYouCall />
+            <h3 className="eyebrow hours-label">Hours</h3>
+            <dl className="hours-list">
+              {salon.hours.map(({ days, times }) => <div key={days}><dt>{days}</dt><dd>{times}</dd></div>)}
+            </dl>
           </div>
           <div className="actions">
-            <a className="button button-primary" href={salon.directions}>Get directions</a>
-            <Link className="button button-outline" href="/contact">Hours &amp; contact</Link>
+            <a className="button button-primary" href={salon.phoneHref}>Call {salon.phone}</a>
+            <a className="button button-outline" href={salon.directions}>Get directions</a>
+            <Link className="text-link" href="/contact">Hours &amp; contact</Link>
           </div>
         </div>
       </section>

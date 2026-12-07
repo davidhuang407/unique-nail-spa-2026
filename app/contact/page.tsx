@@ -1,5 +1,7 @@
 import type { Metadata } from 'next'
 import { salon } from '@/constant/salon'
+import OpenStatus from '../componets/OpenStatus'
+import WhenYouCall from '../componets/WhenYouCall'
 
 export const metadata: Metadata = { title: 'Visit us' }
 
@@ -11,13 +13,15 @@ export default function Contact() {
       <section className="page-heading">
         <p className="eyebrow">{salon.town}</p>
         <h1>Come see us.</h1>
-        <p>Call to make an appointment or ask us about a service.</p>
+        <p>Call us or stop by. We’re happy to answer questions about a service.</p>
+        <OpenStatus />
       </section>
       <section className="contact-grid" aria-label="Salon information">
         <div className="contact-card">
           <div>
             <h2>Get in touch</h2>
-            <a className="contact-phone" href={salon.phoneHref}>{salon.phone}</a>
+            <a className="button button-primary" href={salon.phoneHref}>Call {salon.phone}</a>
+            <WhenYouCall />
             <p><a href={'mailto:' + salon.email}>{salon.email}</a></p>
           </div>
           <div>
