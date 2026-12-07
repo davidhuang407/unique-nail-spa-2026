@@ -2,12 +2,21 @@
 
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { useState } from 'react'
+import { useState, type MouseEvent } from 'react'
 import { navigation, salon } from '@/constant/salon'
 
 export default function Header() {
   const pathname = usePathname()
   const [open, setOpen] = useState(false)
+
+  const handleHomeClick = (event: MouseEvent<HTMLAnchorElement>) => {
+    setOpen(false)
+    if (pathname !== '/' || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+    event.preventDefault()
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' })
+    document.getElementById('main-content')?.focus({ preventScroll: true })
+  }
 
   return (
     <header className="site-header" onKeyDown={(event) => {
@@ -17,7 +26,7 @@ export default function Header() {
       }
     }}>
       <div className="shell header-inner">
-        <Link className="wordmark" href="/" onClick={() => setOpen(false)}>
+        <Link className="wordmark" href="/" onClick={handleHomeClick}>
           <span className="brand-mark" aria-hidden="true">U</span>
           <span>{salon.name}</span>
         </Link>
@@ -34,7 +43,7 @@ export default function Header() {
         </button>
         <nav id="site-nav" className={open ? 'site-nav is-open' : 'site-nav'} aria-label="Main navigation">
           {navigation.map(({ href, label }) => (
-            <Link key={href} href={href} aria-current={pathname === href ? 'page' : undefined} onClick={() => setOpen(false)}>
+            <Link key={href} href={href} aria-current={pathname === href ? 'page' : undefined} onClick={href === '/' ? handleHomeClick : () => setOpen(false)}>
               {label}
             </Link>
           ))}
