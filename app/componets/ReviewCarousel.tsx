@@ -1,6 +1,7 @@
 'use client'
 
 import { useRef, useState } from 'react'
+import { track } from '@/lib/analytics'
 import type { Review } from '@/type'
 
 export default function ReviewCarousel({ reviews }: { reviews: Review[] }) {
@@ -9,7 +10,10 @@ export default function ReviewCarousel({ reviews }: { reviews: Review[] }) {
   const count = reviews.length
   const { name, text, rating, source, date } = reviews[index]
 
-  const go = (step: number) => setIndex((i) => (i + step + count) % count)
+  const go = (step: number) => {
+    track('review_nav', { direction: step < 0 ? 'prev' : 'next' })
+    setIndex((i) => (i + step + count) % count)
+  }
 
   return (
     <div

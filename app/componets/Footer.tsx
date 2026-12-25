@@ -35,7 +35,7 @@ export default function Footer() {
           </div>
         </div>
       </div>
-      <div className="shell footer-bottom">© {new Date().getFullYear()} {salon.name}</div>
+      <div className="shell footer-bottom">© {new Date().getFullYear()} {salon.name} · <Link href="/privacy">Privacy</Link></div>
     </footer>
   )
 }

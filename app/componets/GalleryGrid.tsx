@@ -2,6 +2,7 @@
 
 import Image from 'next/image'
 import { useRef, useState } from 'react'
+import { track } from '@/lib/analytics'
 
 export default function GalleryGrid({ images }: { images: string[] }) {
   const dialog = useRef<HTMLDialogElement>(null)
@@ -23,6 +24,7 @@ export default function GalleryGrid({ images }: { images: string[] }) {
             onClick={(event) => {
               opener.current = event.currentTarget
               setSelected(index)
+              track('gallery_open', { image_index: index + 1 })
               dialog.current?.showModal()
             }}
             aria-label={`View nail design ${index + 1}`}

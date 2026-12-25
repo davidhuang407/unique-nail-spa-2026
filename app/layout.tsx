@@ -4,6 +4,9 @@ import Header from './componets/header'
 import Footer from './componets/Footer'
 import CallBar from './componets/CallBar'
 import { salon } from '@/constant/salon'
+import { GoogleTagManager } from '@next/third-parties/google'
+import TrackClicks from './componets/TrackClicks'
+import { gtmId } from '@/lib/analytics'
 import { nailSalonJsonLd, siteUrl } from '@/lib/seo'
 import './globals.css'
 
@@ -25,7 +28,11 @@ export const viewport: Viewport = { viewportFit: 'cover', width: 'device-width',
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
+      <GoogleTagManager gtmId={gtmId} />
       <body>
+        <noscript>
+          <iframe src={`https://www.googletagmanager.com/ns.html?id=${gtmId}`} height="0" width="0" style={{ display: 'none', visibility: 'hidden' }} title="Google Tag Manager" />
+        </noscript>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(nailSalonJsonLd) }} />
         <a className="skip-link" href="#main-content">Skip to content</a>
         <Header />
@@ -33,6 +40,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Footer />
         <CallBar />
         <SiteMetrics />
+        <TrackClicks />
       </body>
     </html>
   )
