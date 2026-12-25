@@ -1,4 +1,4 @@
-export const gtmId = process.env.NEXT_PUBLIC_GTM_ID ?? 'GTM-M8S9RBPK'
+export const gtmId = process.env.NEXT_PUBLIC_GTM_ID ?? 'GTM-MKLBV4RM'
 
 export type TrackEvent =
   | 'call_tap'
