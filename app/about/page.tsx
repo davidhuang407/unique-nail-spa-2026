@@ -3,7 +3,11 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { interior } from '@/constant/constant'
 
-export const metadata: Metadata = { title: 'About the salon' }
+export const metadata: Metadata = {
+  title: 'About Our Nail Salon in Brightwaters, NY',
+  description: 'Meet Unique Nail Spa, your neighborhood nail salon in Brightwaters, NY, offering careful manicures, spa pedicures and nail art.',
+  alternates: { canonical: '/about' },
+}
 
 export default function About() {
   return (

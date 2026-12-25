@@ -4,7 +4,11 @@ import OpenStatus from '../componets/OpenStatus'
 import WhenYouCall from '../componets/WhenYouCall'
 import FindUs from '../componets/FindUs'
 
-export const metadata: Metadata = { title: 'Visit us' }
+export const metadata: Metadata = {
+  title: 'Hours & Directions | Nail Salon in Brightwaters, NY',
+  description: 'Visit Unique Nail Spa at 7 N Windsor Ave, Brightwaters, NY 11718, next to Brightwaters Village Deli. Open daily, walk-ins welcome. Call (631) 968-1888.',
+  alternates: { canonical: '/contact' },
+}
 
 const mapEmbed = 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3023.902026290301!2d-73.26948302334205!3d40.72017323711425!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89e8329ad265ee79%3A0x1d6554c343da5c87!2sUnique%20Nail%20%26%20Spa!5e0!3m2!1sen!2sus!4v1703387944479!5m2!1sen!2sus'
 

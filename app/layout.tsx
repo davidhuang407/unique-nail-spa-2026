@@ -3,11 +3,21 @@ import SiteMetrics from './componets/SiteMetrics'
 import Header from './componets/header'
 import Footer from './componets/Footer'
 import CallBar from './componets/CallBar'
+import { salon } from '@/constant/salon'
+import { nailSalonJsonLd, siteUrl } from '@/lib/seo'
 import './globals.css'
 
+const title = 'Nail Salon in Brightwaters, NY | Unique Nail Spa'
+const description = 'Unique Nail Spa is a nail salon at 7 N Windsor Ave in Brightwaters, NY. Manicures, spa pedicures, gel, dip powder and nail art. Walk-ins welcome.'
+const shareImage = { url: '/og.jpg', width: 1200, height: 630, alt: 'Hands showing a glossy manicure with colorful nail art at Unique Nail Spa' }
+
 export const metadata: Metadata = {
-  title: { default: 'Unique Nail Spa | Brightwaters, NY', template: '%s | Unique Nail Spa' },
-  description: 'Explore manicures, spa pedicures, gel, dip powder, and custom nail art at Unique Nail Spa in Brightwaters, New York.',
+  metadataBase: new URL(siteUrl),
+  title: { default: title, template: '%s | Unique Nail Spa' },
+  description,
+  alternates: { canonical: '/' },
+  openGraph: { type: 'website', siteName: salon.name, locale: 'en_US', title, description, url: '/', images: [shareImage] },
+  twitter: { card: 'summary_large_image', title, description, images: [shareImage.url] },
 }
 
 export const viewport: Viewport = { viewportFit: 'cover', width: 'device-width', initialScale: 1 }
@@ -16,6 +26,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en">
       <body>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(nailSalonJsonLd) }} />
         <a className="skip-link" href="#main-content">Skip to content</a>
         <Header />
         <main id="main-content" tabIndex={-1}>{children}</main>

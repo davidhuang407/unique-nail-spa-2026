@@ -3,7 +3,11 @@ import { galleryPic } from '@/constant/constant'
 import { salon } from '@/constant/salon'
 import GalleryGrid from '../componets/GalleryGrid'
 
-export const metadata: Metadata = { title: 'Nail gallery' }
+export const metadata: Metadata = {
+  title: 'Nail Art Gallery | Nail Salon in Brightwaters, NY',
+  description: 'Browse French tips, soft neutrals, bold color and hand-painted nail art from Unique Nail Spa, a nail salon in Brightwaters, NY.',
+  alternates: { canonical: '/gallery' },
+}
 
 export default function Gallery() {
   return (

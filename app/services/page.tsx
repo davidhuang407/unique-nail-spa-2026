@@ -4,7 +4,11 @@ import { manicureService, mostPopular, nails, pedicureService1, pedicureService2
 import { salon } from '@/constant/salon'
 import type { Service } from '@/type'
 
-export const metadata: Metadata = { title: 'Services & pricing' }
+export const metadata: Metadata = {
+  title: 'Nail Salon Services & Prices in Brightwaters, NY',
+  description: 'Manicure, spa pedicure, gel, dip powder and acrylic nail prices at Unique Nail Spa, a nail salon at 7 N Windsor Ave in Brightwaters, NY. Walk-ins welcome.',
+  alternates: { canonical: '/services' },
+}
 
 const categories = [
   { id: 'manicures', title: 'Manicures', image: '/manicure.jpeg', alt: 'A manicure treatment at a nail table', services: manicureService },

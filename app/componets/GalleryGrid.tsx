@@ -27,7 +27,7 @@ export default function GalleryGrid({ images }: { images: string[] }) {
             }}
             aria-label={`View nail design ${index + 1}`}
           >
-            <Image src={image} alt="" fill sizes="(max-width: 600px) 50vw, (max-width: 900px) 33vw, 25vw" />
+            <Image src={image} alt={`Nail art design ${index + 1} at Unique Nail Spa in Brightwaters, NY`} fill sizes="(max-width: 600px) 50vw, (max-width: 900px) 33vw, 25vw" />
           </button>
         ))}
       </div>
