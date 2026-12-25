@@ -1,3 +1,5 @@
+import Link from 'next/link'
+
 export default function WhenYouCall() {
   return (
     <div className="when-call">
@@ -5,7 +7,7 @@ export default function WhenYouCall() {
       <ul>
         <li>Walk-ins welcome.</li>
         <li>Call to book an appointment.</li>
-        <li>Your call goes to the salon during our hours. Ask us about services and prices.</li>
+        <li>Your call goes to the salon during our hours. Ask us about services and prices, or see our <Link className="text-link" href="/services">menu &amp; prices</Link>.</li>
       </ul>
     </div>
   )

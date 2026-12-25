@@ -26,6 +26,19 @@ export const salon = {
   directions: 'https://www.google.com/maps/search/?api=1&query=Unique+Nail+Spa+7+N+Windsor+Ave+Brightwaters+NY',
   instagram: 'https://www.instagram.com/uniquenail_brightwater/',
   facebook: 'https://www.facebook.com/UniqueNail7N/',
+  findUs: {
+    photo: {
+      src: '/store/storefront.jpg',
+      width: 1600,
+      height: 673,
+      alt: "Cream one-story storefront with a dark gray roof and a white and red Unique Nail & Spa sign, just right of Brightwaters Village Deli's navy and white awning.",
+      credit: 'Image: Google',
+    },
+    lines: [
+      "We're at 7 N Windsor Ave, the cream building just right of Brightwaters Village Deli. Look for the white sign with red letters: UNIQUE NAIL & SPA.",
+    ],
+    parking: 'Street parking on N Windsor Ave.',
+  },
   hours: [
     { days: 'Monday–Saturday', times: displayHours(salonBusinessHours.weekday) },
     { days: 'Sunday', times: displayHours(salonBusinessHours.sunday) },

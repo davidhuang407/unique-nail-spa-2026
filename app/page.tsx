@@ -3,6 +3,7 @@ import Link from 'next/link'
 import ReviewCarousel from './componets/ReviewCarousel'
 import OpenStatus from './componets/OpenStatus'
 import WhenYouCall from './componets/WhenYouCall'
+import { FindUsCue, FindUsPhoto, FindUsText } from './componets/FindUs'
 import { reviews } from '@/constant/reviews'
 import { salon } from '@/constant/salon'
 
@@ -43,6 +44,8 @@ export default function Home() {
           />
         </div>
       </section>
+
+      <FindUsCue />
 
       <section className="section shell" aria-labelledby="services-title">
         <div className="section-heading">
@@ -94,19 +97,23 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="visit-band">
+      <section className="visit-band" id="find-us">
         <div className="shell visit-inner">
-          <div>
+          <div className="visit-head">
             <p className="eyebrow">{salon.town}</p>
             <h2>See you at the salon.</h2>
             <p>{salon.address}, {salon.cityLine}</p>
+          </div>
+          <div className="visit-photo"><FindUsPhoto /></div>
+          <div className="visit-body">
+            <FindUsText />
             <WhenYouCall />
             <h3 className="eyebrow hours-label">Hours</h3>
             <dl className="hours-list">
               {salon.hours.map(({ days, times }) => <div key={days}><dt>{days}</dt><dd>{times}</dd></div>)}
             </dl>
           </div>
-          <div className="actions">
+          <div className="actions visit-actions">
             <a className="button button-primary" href={salon.phoneHref}>Call {salon.phone}</a>
             <a className="button button-outline" href={salon.directions}>Get directions</a>
             <Link className="text-link" href="/contact">Hours &amp; contact</Link>

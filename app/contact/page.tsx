@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { salon } from '@/constant/salon'
 import OpenStatus from '../componets/OpenStatus'
 import WhenYouCall from '../componets/WhenYouCall'
+import FindUs from '../componets/FindUs'
 
 export const metadata: Metadata = { title: 'Visit us' }
 
@@ -19,6 +20,12 @@ export default function Contact() {
       <section className="contact-grid" aria-label="Salon information">
         <div className="contact-card">
           <div>
+            <h2>Find us</h2>
+            <address>{salon.address}<br />{salon.cityLine}</address>
+            <FindUs />
+            <a href={salon.directions} className="button button-primary">Get directions</a>
+          </div>
+          <div>
             <h2>Get in touch</h2>
             <a className="button button-primary" href={salon.phoneHref}>Call {salon.phone}</a>
             <WhenYouCall />
@@ -29,11 +36,6 @@ export default function Contact() {
             <dl className="hours-list">
               {salon.hours.map(({ days, times }) => <div key={days}><dt>{days}</dt><dd>{times}</dd></div>)}
             </dl>
-          </div>
-          <div>
-            <h2>Find us</h2>
-            <address>{salon.address}<br />{salon.cityLine}</address>
-            <a href={salon.directions} className="button button-primary">Get directions</a>
           </div>
         </div>
         <iframe title="Map showing Unique Nail Spa in Brightwaters" src={mapEmbed} loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
