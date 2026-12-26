@@ -2,6 +2,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import ReviewCarousel from './componets/ReviewCarousel'
 import OpenStatus from './componets/OpenStatus'
+import HolidayClosures from './componets/HolidayClosures'
 import WhenYouCall from './componets/WhenYouCall'
 import { FindUsCue, FindUsPhoto, FindUsText } from './componets/FindUs'
 import { reviews } from '@/constant/reviews'
@@ -112,6 +113,7 @@ export default function Home() {
             <dl className="hours-list">
               {salon.hours.map(({ days, times }) => <div key={days}><dt>{days}</dt><dd>{times}</dd></div>)}
             </dl>
+            <HolidayClosures />
           </div>
           <div className="actions visit-actions">
             <a className="button button-primary" href={salon.phoneHref}>Call {salon.phone}</a>

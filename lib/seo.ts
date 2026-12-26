@@ -1,4 +1,5 @@
 import { salon, salonBusinessHours } from '@/constant/salon'
+import { upcomingClosures } from '@/lib/closures'
 
 export const siteUrl = 'https://www.unique-nail-spas.com'
 
@@ -34,5 +35,14 @@ export const nailSalonJsonLd = {
     hoursSpec(['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], salonBusinessHours.weekday),
     hoursSpec(['Sunday'], salonBusinessHours.sunday),
   ],
+  // Built at build time for the next 12 months; a redeploy at least once a year refreshes it.
+  specialOpeningHoursSpecification: upcomingClosures(new Date()).map(({ date, name }) => ({
+    '@type': 'OpeningHoursSpecification',
+    ...(name ? { name: `Closed for ${name}` } : {}),
+    opens: '00:00',
+    closes: '00:00',
+    validFrom: date,
+    validThrough: date,
+  })),
   sameAs: [salon.instagram, salon.facebook],
 }

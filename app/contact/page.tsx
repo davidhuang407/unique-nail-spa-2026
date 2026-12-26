@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { salon } from '@/constant/salon'
 import OpenStatus from '../componets/OpenStatus'
+import HolidayClosures from '../componets/HolidayClosures'
 import WhenYouCall from '../componets/WhenYouCall'
 import FindUs from '../componets/FindUs'
 
@@ -40,6 +41,7 @@ export default function Contact() {
             <dl className="hours-list">
               {salon.hours.map(({ days, times }) => <div key={days}><dt>{days}</dt><dd>{times}</dd></div>)}
             </dl>
+            <HolidayClosures />
           </div>
         </div>
         <iframe title="Map showing Unique Nail Spa in Brightwaters" src={mapEmbed} loading="lazy" referrerPolicy="no-referrer-when-downgrade" />

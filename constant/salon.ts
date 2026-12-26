@@ -3,6 +3,21 @@ export const salonBusinessHours = {
   sunday: { open: 570, close: 1080 },
 }
 
+export type ClosureRule =
+  | { kind: 'fixed'; month: number; day: number; name?: string }
+  | { kind: 'nthWeekday'; month: number; weekday: number; nth: number; name?: string }
+  | { kind: 'once'; date: string; name?: string }
+
+// Days the salon is closed. Edit here only: the open chip, the "Holiday closures" lists and the
+// JSON-LD all read this. month is 1-12, weekday is 0 (Sunday) to 6 (Saturday). Leave out `name`
+// to show a plain "Closed". One-off dates go in as { kind: 'once', date: 'YYYY-MM-DD' }.
+export const holidayClosures: ClosureRule[] = [
+  { kind: 'fixed', month: 12, day: 25, name: 'Christmas' },
+  { kind: 'fixed', month: 1, day: 1, name: "New Year's Day" },
+  { kind: 'fixed', month: 7, day: 4, name: 'Independence Day' },
+  { kind: 'nthWeekday', month: 11, weekday: 4, nth: 4, name: 'Thanksgiving' },
+]
+
 const businessTime = new Intl.DateTimeFormat('en-US', {
   hour: 'numeric',
   minute: '2-digit',

@@ -1,4 +1,5 @@
 import { salon, salonBusinessHours } from '@/constant/salon'
+import { addDays, closureOn, todayIso } from '@/lib/closures'
 
 export type SalonStatus = { open: boolean; text: string }
 
@@ -28,11 +29,21 @@ function easternParts(now: Date) {
 export function getSalonStatus(now: Date): SalonStatus | null {
   const { day, minutes } = easternParts(now)
   if (day < 0 || Number.isNaN(minutes)) return null
+  const todayDate = todayIso(now)
+  const closedToday = closureOn(todayDate)
+  if (closedToday) {
+    return { open: false, text: closedToday.name ? `Closed today for ${closedToday.name}` : 'Closed today' }
+  }
+  const closedTomorrow = closureOn(addDays(todayDate, 1))
+  const tomorrowNote = closedTomorrow
+    ? closedTomorrow.name ? `closed tomorrow for ${closedTomorrow.name}` : 'closed tomorrow'
+    : null
   const today = hoursFor(day)
   if (minutes >= today.open && minutes < today.close) {
     return { open: true, text: `Open now, closes ${clock(today.close)}` }
   }
   if (minutes < today.open) return { open: false, text: `Closed, opens ${clock(today.open)}` }
+  if (closedTomorrow) return { open: false, text: tomorrowNote![0].toUpperCase() + tomorrowNote!.slice(1) }
   const next = (day + 1) % 7
   return { open: false, text: `Closed, opens ${dayNames[next]} ${clock(hoursFor(next).open)}` }
 }
