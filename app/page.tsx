@@ -5,7 +5,7 @@ import OpenStatus from './componets/OpenStatus'
 import RatingLine from './componets/RatingLine'
 import HolidayClosures from './componets/HolidayClosures'
 import WhenYouCall from './componets/WhenYouCall'
-import { FindUsCue, FindUsPhoto, FindUsText } from './componets/FindUs'
+import { BoldRightOf, FindUsCue, FindUsPhoto, FindUsText } from './componets/FindUs'
 import Prices from './componets/Prices'
 import HeroSlides from './componets/HeroSlides'
 import { manicureService, mostPopular, pedicureService1 } from '@/constant/constant'
@@ -46,7 +46,7 @@ export default function Home() {
             <a href={salon.phoneHref} className="button button-primary">Call {salon.phone}</a>
             <a href={salon.directions} className="button button-outline">Directions</a>
           </div>
-          <p className="next-to"><a href="#find-us">{salon.findUs.nextTo}</a></p>
+          <p className="next-to"><a href="#find-us"><BoldRightOf text={salon.findUs.nextTo} /></a></p>
           <p className="hero-more"><Link href="/services" className="text-link">Explore services &amp; prices</Link></p>
         </div>
         <div className="hero-photo">
