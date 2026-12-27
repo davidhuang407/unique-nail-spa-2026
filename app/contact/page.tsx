@@ -32,7 +32,7 @@ export default function Contact() {
       </section>
       <section className="contact-grid" aria-label="Salon information">
         <div className="contact-card">
-          <div>
+          <div id="find-us">
             <h2>Find us</h2>
             <address>{salon.address}<br />{salon.cityLine}</address>
             <FindUs showLead />

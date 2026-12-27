@@ -48,16 +48,16 @@ export const salon = {
   facebook: 'https://www.facebook.com/UniqueNail7N/',
   findUs: {
     photo: {
-      src: '/store/storefront.jpg',
-      width: 1600,
-      height: 673,
-      alt: "Cream one-story storefront with a dark gray roof and a white and red Unique Nail & Spa sign, just right of Brightwaters Village Deli's navy and white awning.",
-      credit: 'Image: Google',
+      src: '/store/storefront-own.jpg',
+      width: 1230,
+      height: 1040,
+      alt: 'Unique Nail & Spa storefront: a cream building with a dark shingle roof and a white sign with red letters, a black glass door marked 7 between two wooden planters, and a white A-frame sign on the sidewalk.',
+      credit: '',
     },
     nextTo: 'Right next to Brightwaters Village Deli on N Windsor Ave.',
     lead: 'Look for the cream building just right of Brightwaters Village Deli.',
     lines: [
-      "We're at 7 N Windsor Ave. Look for the white sign with red letters: UNIQUE NAIL & SPA.",
+      "We're at 7 N Windsor Ave. Look for the white sign with red letters: UNIQUE NAIL & SPA. The door is black glass with a 7 on it, between two wooden planters.",
     ],
     parking: 'Street parking on N Windsor Ave.',
   },

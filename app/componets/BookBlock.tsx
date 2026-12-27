@@ -1,6 +1,7 @@
 import { salon } from '@/constant/salon'
 import { proofQuote } from '@/constant/reviews'
 import OpenStatus from './OpenStatus'
+import { FindUsCue } from './FindUs'
 
 type Props = { variant: 'full' | 'compact'; placement: string; bottom?: boolean }
 
@@ -23,8 +24,10 @@ export default function BookBlock({ variant, placement, bottom }: Props) {
           {quote ? <blockquote>&ldquo;{quote.text}&rdquo; <cite>{quote.name}</cite></blockquote> : null}
           {rating ? <p className="book-rating"><strong>{rating.count} Google reviews</strong><span> · {rating.value} on Google</span></p> : null}
           {hours?.length ? <p className="book-hours">{hours.map((h) => `${h.days.replace('Monday–Saturday', 'Mon–Sat').replace('Sunday', 'Sun')} ${h.times}`).join(' · ')}</p> : null}
+          <FindUsCue href="/contact#find-us" />
         </div>
       ) : null}
+      {bottom ? <FindUsCue href="/contact#find-us" /> : null}
     </div>
   )
 }
