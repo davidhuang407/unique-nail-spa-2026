@@ -7,6 +7,7 @@ import HolidayClosures from './componets/HolidayClosures'
 import WhenYouCall from './componets/WhenYouCall'
 import { FindUsCue, FindUsPhoto, FindUsText } from './componets/FindUs'
 import Prices from './componets/Prices'
+import HeroSlides from './componets/HeroSlides'
 import { manicureService, mostPopular, pedicureService1 } from '@/constant/constant'
 import { reviews } from '@/constant/reviews'
 import { salon } from '@/constant/salon'
@@ -49,13 +50,7 @@ export default function Home() {
           <p className="hero-more"><Link href="/services" className="text-link">Explore services &amp; prices</Link></p>
         </div>
         <div className="hero-photo">
-          <Image
-            src="/main-section-img.jpeg"
-            alt="Two hands showing a glossy manicure with colorful nail art"
-            fill
-            priority
-            sizes="(max-width: 820px) 100vw, 55vw"
-          />
+          <HeroSlides />
         </div>
       </section>
 
