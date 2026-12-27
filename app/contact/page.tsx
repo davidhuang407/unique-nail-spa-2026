@@ -8,7 +8,7 @@ import FindUs from '../componets/FindUs'
 import CallDirections from '../componets/CallDirections'
 
 const pageTitle = 'Hours & Directions | Nail Salon in Brightwaters, NY'
-const pageDescription = 'Visit Unique Nail Spa at 7 N Windsor Ave, Brightwaters, NY 11718, next to Brightwaters Village Deli. Open daily, walk-ins welcome. Call (631) 968-1888.'
+const pageDescription = 'Find us at 7 N Windsor Ave, Brightwaters, just right of Brightwaters Village Deli. Open daily, walk-ins welcome. Call (631) 968-1888.'
 
 export const metadata: Metadata = {
   title: pageTitle,

@@ -45,8 +45,8 @@ export function FindUsCue({ href = '#find-us' }: { href?: string }) {
         </span>
         <span className="body">
           <span className="eyebrow">What to look for</span>
-          <strong>Right next to Brightwaters Village Deli</strong>
-          <span className="sub">White sign with red letters. Black door with the number 7.</span>
+          <strong>Right of Brightwaters Village Deli</strong>
+          <span className="sub">{salon.findUs.cueSub}</span>
         </span>
         <span className="arrow" aria-hidden="true">&rarr;</span>
       </a>
