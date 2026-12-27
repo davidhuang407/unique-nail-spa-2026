@@ -54,6 +54,7 @@ export const salon = {
       alt: "Cream one-story storefront with a dark gray roof and a white and red Unique Nail & Spa sign, just right of Brightwaters Village Deli's navy and white awning.",
       credit: 'Image: Google',
     },
+    nextTo: 'Right next to Brightwaters Village Deli on N Windsor Ave.',
     lead: 'Look for the cream building just right of Brightwaters Village Deli.',
     lines: [
       "We're at 7 N Windsor Ave. Look for the white sign with red letters: UNIQUE NAIL & SPA.",

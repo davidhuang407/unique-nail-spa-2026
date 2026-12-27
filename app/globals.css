@@ -507,3 +507,7 @@ main:focus { outline: none; }
 /* ===== end round1-pages ===== */
 
 .menu-note { margin: .85rem 0 0; font-weight: 650; color: var(--ink); }
+
+.next-to { margin: .8rem 0 0; font-weight: 650; color: var(--ink); }
+.next-to a { color: inherit; text-decoration: underline; text-underline-offset: .2em; }
+.page-heading > p.next-to { display: block; }

@@ -28,6 +28,7 @@ export default function Contact() {
         <p>Call us or stop by. We’re happy to answer questions about a service.</p>
         <OpenStatus />
         <CallDirections placement="contact_top" />
+        <p className="next-to">{salon.findUs.nextTo}</p>
       </section>
       <section className="contact-grid" aria-label="Salon information">
         <div className="contact-card">

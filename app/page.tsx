@@ -45,6 +45,7 @@ export default function Home() {
             <a href={salon.phoneHref} className="button button-primary">Call {salon.phone}</a>
             <a href={salon.directions} className="button button-outline">Directions</a>
           </div>
+          <p className="next-to"><a href="#find-us">{salon.findUs.nextTo}</a></p>
           <p className="hero-more"><Link href="/services" className="text-link">Explore services &amp; prices</Link></p>
         </div>
         <div className="hero-photo">
