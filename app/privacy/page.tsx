@@ -1,10 +1,15 @@
 import type { Metadata } from 'next'
+import { pageShare } from '@/lib/seo'
 import { salon } from '@/constant/salon'
 
+const pageTitle = 'Privacy'
+const pageDescription = 'How Unique Nail Spa, a nail salon in Brightwaters, NY, uses website analytics.'
+
 export const metadata: Metadata = {
-  title: 'Privacy',
-  description: 'How Unique Nail Spa, a nail salon in Brightwaters, NY, uses website analytics.',
+  title: pageTitle,
+  description: pageDescription,
   alternates: { canonical: '/privacy' },
+  ...pageShare('/privacy', pageTitle, pageDescription),
 }
 
 // OWNER REVIEW: this copy is a plain-language draft, not legal advice. Confirm it matches the

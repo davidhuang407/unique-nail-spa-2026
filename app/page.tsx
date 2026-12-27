@@ -2,11 +2,20 @@ import Image from 'next/image'
 import Link from 'next/link'
 import ReviewCarousel from './componets/ReviewCarousel'
 import OpenStatus from './componets/OpenStatus'
+import RatingLine from './componets/RatingLine'
 import HolidayClosures from './componets/HolidayClosures'
 import WhenYouCall from './componets/WhenYouCall'
 import { FindUsCue, FindUsPhoto, FindUsText } from './componets/FindUs'
+import Prices from './componets/Prices'
+import { manicureService, mostPopular, pedicureService1 } from '@/constant/constant'
 import { reviews } from '@/constant/reviews'
 import { salon } from '@/constant/salon'
+
+// Hero price line reads the "from" prices straight from the services data.
+const priceOf = (list: { service: string; price: string }[], name: string) => list.find((s) => s.service.trim() === name)?.price
+const manicureFrom = priceOf(manicureService, 'Manicure')
+const pedicureFrom = priceOf(pedicureService1, 'Regular Pedicure')
+const heroPriceLine = manicureFrom && pedicureFrom ? 'Manicures from $' + manicureFrom + ' · Pedicures from $' + pedicureFrom : null
 
 const treatments = [
   { name: 'Manicures', description: 'From a clean classic finish to glossy gel and dip powder.', image: '/manicure2.png', alt: 'Manicure tools beside hands with pink polish', href: '/services#manicures' },
@@ -28,12 +37,15 @@ export default function Home() {
         <div className="hero-copy">
           <p className="eyebrow">Nail studio in {salon.town}</p>
           <h1 id="hero-title">Good nails.<br /><em>Better mood.</em></h1>
-          <p className="hero-description">Manicures, spa pedicures, and nail art made for whatever mood you’re in.</p>
+          <p className="hero-description">Walk-ins welcome. Manicures, spa pedicures, and nail art made for whatever mood you’re in.</p>
+          <RatingLine />
+          {heroPriceLine ? <p className="hero-price">{heroPriceLine}</p> : null}
+          <OpenStatus />
           <div className="actions">
             <a href={salon.phoneHref} className="button button-primary">Call {salon.phone}</a>
-            <Link href="/services" className="button button-outline">Explore services</Link>
+            <a href={salon.directions} className="button button-outline">Directions</a>
           </div>
-          <OpenStatus />
+          <p className="hero-more"><Link href="/services" className="text-link">Explore services &amp; prices</Link></p>
         </div>
         <div className="hero-photo">
           <Image
@@ -47,6 +59,25 @@ export default function Home() {
       </section>
 
       <FindUsCue />
+
+      {mostPopular.length >= 2 ? (
+        <section className="section shell" aria-labelledby="popular-title">
+          <div className="popular-menu is-home">
+            <h2 id="popular-title">Most requested</h2>
+            <Prices services={mostPopular} />
+            <Link className="text-link popular-link" href="/services">See full menu &amp; prices</Link>
+          </div>
+        </section>
+      ) : null}
+
+      <section className="section shell review-band" aria-labelledby="review-title">
+        <h2 className="eyebrow" id="review-title">Kind words from our clients</h2>
+        <ReviewCarousel reviews={reviews} />
+        <RatingLine />
+        <div className="actions review-cta" data-placement="review_band">
+          <a className="button button-primary" href={salon.phoneHref}>Call {salon.phone}</a>
+        </div>
+      </section>
 
       <section className="section shell" aria-labelledby="services-title">
         <div className="section-heading">
@@ -90,14 +121,6 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="section shell review-band" aria-labelledby="review-title">
-        <h2 className="eyebrow" id="review-title">Kind words from our clients</h2>
-        <ReviewCarousel reviews={reviews} />
-        <div className="actions review-cta">
-          <a className="button button-primary" href={salon.phoneHref}>Call {salon.phone}</a>
-        </div>
-      </section>
-
       <section className="visit-band" id="find-us">
         <div className="shell visit-inner">
           <div className="visit-head">
@@ -113,7 +136,7 @@ export default function Home() {
             <dl className="hours-list">
               {salon.hours.map(({ days, times }) => <div key={days}><dt>{days}</dt><dd>{times}</dd></div>)}
             </dl>
-            <HolidayClosures />
+            <HolidayClosures withinDays={30} />
           </div>
           <div className="actions visit-actions">
             <a className="button button-primary" href={salon.phoneHref}>Call {salon.phone}</a>

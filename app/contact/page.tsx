@@ -1,14 +1,20 @@
 import type { Metadata } from 'next'
+import { pageShare } from '@/lib/seo'
 import { salon } from '@/constant/salon'
 import OpenStatus from '../componets/OpenStatus'
 import HolidayClosures from '../componets/HolidayClosures'
 import WhenYouCall from '../componets/WhenYouCall'
 import FindUs from '../componets/FindUs'
+import CallDirections from '../componets/CallDirections'
+
+const pageTitle = 'Hours & Directions | Nail Salon in Brightwaters, NY'
+const pageDescription = 'Visit Unique Nail Spa at 7 N Windsor Ave, Brightwaters, NY 11718, next to Brightwaters Village Deli. Open daily, walk-ins welcome. Call (631) 968-1888.'
 
 export const metadata: Metadata = {
-  title: 'Hours & Directions | Nail Salon in Brightwaters, NY',
-  description: 'Visit Unique Nail Spa at 7 N Windsor Ave, Brightwaters, NY 11718, next to Brightwaters Village Deli. Open daily, walk-ins welcome. Call (631) 968-1888.',
+  title: pageTitle,
+  description: pageDescription,
   alternates: { canonical: '/contact' },
+  ...pageShare('/contact', pageTitle, pageDescription),
 }
 
 const mapEmbed = 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3023.902026290301!2d-73.26948302334205!3d40.72017323711425!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89e8329ad265ee79%3A0x1d6554c343da5c87!2sUnique%20Nail%20%26%20Spa!5e0!3m2!1sen!2sus!4v1703387944479!5m2!1sen!2sus'
@@ -21,20 +27,19 @@ export default function Contact() {
         <h1>Come see us.</h1>
         <p>Call us or stop by. We’re happy to answer questions about a service.</p>
         <OpenStatus />
+        <CallDirections placement="contact_top" />
       </section>
       <section className="contact-grid" aria-label="Salon information">
         <div className="contact-card">
           <div>
             <h2>Find us</h2>
             <address>{salon.address}<br />{salon.cityLine}</address>
-            <FindUs />
-            <a href={salon.directions} className="button button-primary">Get directions</a>
+            <FindUs showLead />
           </div>
           <div>
             <h2>Get in touch</h2>
-            <a className="button button-primary" href={salon.phoneHref}>Call {salon.phone}</a>
             <WhenYouCall />
-            <p><a href={'mailto:' + salon.email}>{salon.email}</a></p>
+            <p><a className="contact-email" href={'mailto:' + salon.email}>{salon.email}</a></p>
           </div>
           <div>
             <h2>Hours</h2>

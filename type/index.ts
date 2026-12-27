@@ -9,4 +9,5 @@ export interface Review {
 export interface Service {
   service: string;
   price:  string;
+  priceNote?: string;
 };

@@ -20,3 +20,6 @@ export const reviews: Review[] = [
     text: 'FANTASTIC NAIL SPOT! I get long nails uv gel and I spent months trying to find a spot. They never break and they always come out perfect. 10/10 recommend. Also tons of colors!!! Even the new pearl chrome hailey Bieber nails',
   },
 ]
+
+// One short verbatim excerpt from a review above, shown beside call buttons. Delete to hide it.
+export const proofQuote = { text: 'They never break and they always come out perfect.', name: 'Tina A' }

@@ -1,7 +1,7 @@
 import Image from 'next/image'
 import { salon } from '@/constant/salon'
 
-const { photo, lines, parking } = salon.findUs
+const { photo, lines, parking, lead } = salon.findUs
 
 export function FindUsPhoto() {
   if (!photo || lines.length === 0) return null
@@ -25,9 +25,10 @@ export function FindUsText() {
   )
 }
 
-export default function FindUs() {
+export default function FindUs({ showLead = false }: { showLead?: boolean }) {
   return (
     <div className="find-us">
+      {showLead && photo && lines.length > 0 ? <p className="find-us-lead">{lead}</p> : null}
       <FindUsPhoto />
       <FindUsText />
     </div>

@@ -83,7 +83,8 @@ export const manicureService : Service[] = [
     }
     , {
         service: "UV Gel Full Set",
-        price: `65-75`
+        price: `65-75`,
+        priceNote: "$65 on natural nails · $75 with extensions"
     }
     , {
         service: "SNS Powder Gel",
@@ -260,7 +261,8 @@ export const pedicureService2: Service[]  = [
 export const mostPopular : Service[] = [
     {
         service: "UV Gel Full Set",
-        price: `65-75`
+        price: `65-75`,
+        priceNote: "$65 on natural nails · $75 with extensions"
     },
     {
         service: "SNS Powder French",

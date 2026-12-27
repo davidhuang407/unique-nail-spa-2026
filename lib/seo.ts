@@ -46,3 +46,14 @@ export const nailSalonJsonLd = {
   })),
   sameAs: [salon.instagram, salon.facebook],
 }
+
+const shareImage = { url: '/og.jpg', width: 1200, height: 630, alt: 'Hands showing a glossy manicure with colorful nail art at Unique Nail Spa' }
+
+/** Per-page Open Graph and Twitter values. A page's own openGraph replaces the layout's whole object, so the shared fields are repeated here. */
+export function pageShare(path: string, title: string, description: string) {
+  const full = `${title} | ${salon.name}`
+  return {
+    openGraph: { type: 'website' as const, siteName: salon.name, locale: 'en_US', title: full, description, url: path, images: [shareImage] },
+    twitter: { card: 'summary_large_image' as const, title: full, description, images: [shareImage.url] },
+  }
+}

@@ -1,15 +1,19 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import { formatClosureDate, upcomingClosures, type Closure } from '@/lib/closures'
+import { addDays, formatClosureDate, todayIso, upcomingClosures, type Closure } from '@/lib/closures'
 
-export default function HolidayClosures() {
+export default function HolidayClosures({ withinDays }: { withinDays?: number }) {
   const [closures, setClosures] = useState<Closure[]>([])
 
   useEffect(() => {
     const update = () => {
       try {
-        setClosures(upcomingClosures(new Date()))
+        const now = new Date()
+        const all = upcomingClosures(now)
+        if (withinDays === undefined) return setClosures(all)
+        const last = addDays(todayIso(now), withinDays)
+        setClosures(all.filter((c) => c.date <= last))
       } catch {
         setClosures([])
       }
@@ -17,7 +21,7 @@ export default function HolidayClosures() {
     update()
     document.addEventListener('visibilitychange', update)
     return () => document.removeEventListener('visibilitychange', update)
-  }, [])
+  }, [withinDays])
 
   if (!closures.length) return null
 

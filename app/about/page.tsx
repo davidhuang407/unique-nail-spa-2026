@@ -1,12 +1,18 @@
 import type { Metadata } from 'next'
+import { pageShare } from '@/lib/seo'
 import Image from 'next/image'
 import Link from 'next/link'
 import { interior } from '@/constant/constant'
+import CallDirections from '../componets/CallDirections'
+
+const pageTitle = 'About Our Nail Salon in Brightwaters, NY'
+const pageDescription = 'Meet Unique Nail Spa, your neighborhood nail salon in Brightwaters, NY, offering careful manicures, spa pedicures and nail art.'
 
 export const metadata: Metadata = {
-  title: 'About Our Nail Salon in Brightwaters, NY',
-  description: 'Meet Unique Nail Spa, your neighborhood nail salon in Brightwaters, NY, offering careful manicures, spa pedicures and nail art.',
+  title: pageTitle,
+  description: pageDescription,
   alternates: { canonical: '/about' },
+  ...pageShare('/about', pageTitle, pageDescription),
 }
 
 export default function About() {
@@ -27,7 +33,7 @@ export default function About() {
           <Link href="/services" className="text-link">Explore our services</Link>
         </div>
       </section>
-      <section className="section" aria-labelledby="studio-heading">
+      <section className="section about-end" aria-labelledby="studio-heading">
         <div className="section-heading">
           <h2 id="studio-heading">Inside the salon.</h2>
           <Link href="/contact" className="text-link">Plan your visit</Link>
@@ -39,6 +45,7 @@ export default function About() {
             </div>
           ))}
         </div>
+        <CallDirections placement="about_cta" />
       </section>
     </div>
   )

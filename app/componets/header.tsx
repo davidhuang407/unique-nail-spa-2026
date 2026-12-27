@@ -49,6 +49,7 @@ export default function Header() {
           ))}
           <a className="button button-primary mobile-call" href={salon.phoneHref}>Call {salon.phone}</a>
         </nav>
+        <a className="button button-outline header-directions" href={salon.directions}>Directions</a>
         <a className="button button-primary header-call" href={salon.phoneHref}>Call {salon.phone}</a>
       </div>
     </header>
