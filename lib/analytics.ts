@@ -10,6 +10,7 @@ export type TrackEvent =
   | 'social_click'
   | 'call_popup_shown'
   | 'call_popup_dismiss'
+  | 'call_popup_copy'
 
 declare global {
   interface Window {

@@ -25,7 +25,8 @@ const GIVE_UP_MS = 60_000
 const PRICE_SELECTOR = '.popular-menu, .menu-section'
 
 type Trigger = 'services_menu' | 'home_scroll'
-type Shown = { trigger: Trigger; activeSeconds: number; text: string; path: string }
+type Device = 'phone' | 'desktop'
+type Shown = { trigger: Trigger; activeSeconds: number; text: string; path: string; device: Device }
 
 const memory: Record<string, string> = {}
 
@@ -53,17 +54,39 @@ function cooledDown() {
   return !(read('session', SESSION_KEY) || within(SHOWN_KEY, 7) || within(DISMISSED_KEY, 30) || within(CALL_KEY, 30))
 }
 
+// Same 820px split as the sticky Call bar: at or under it the card sits above the bar, over it the card sits in the corner.
+function deviceOf(): Device {
+  return window.matchMedia('(max-width: 820px)').matches ? 'phone' : 'desktop'
+}
+
 function deviceOk() {
-  return window.matchMedia('(max-width: 820px) and (pointer: coarse)').matches && window.innerHeight >= 600
+  return window.innerHeight >= (deviceOf() === 'phone' ? 600 : 480)
+}
+
+// Desktop has no sticky bar, so wait while the page's own Call button is mostly on screen.
+function pageCallVisible() {
+  return Array.from(document.querySelectorAll('.actions, .call-directions, .book-block')).some((el) => {
+    if (el.closest('.call-popup, header, .site-nav, .call-bar') || !el.querySelector('a[href^="tel:"]')) return false
+    const r = el.getBoundingClientRect()
+    const shown = Math.min(r.bottom, window.innerHeight) - Math.max(r.top, 0)
+    return r.height > 0 && shown >= r.height * 0.5
+  })
 }
 
 function blocked() {
-  const bar = document.querySelector('.call-bar')
-  if (!bar || bar.classList.contains('is-hidden')) return true
+  if (deviceOf() === 'phone') {
+    const bar = document.querySelector('.call-bar')
+    if (!bar || bar.classList.contains('is-hidden')) return true
+  } else if (pageCallVisible()) return true
   if (menuOpen()) return true
   if (document.querySelector('dialog[open], [aria-modal="true"]')) return true
   const el = document.activeElement
   return Boolean(el && /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName))
+}
+
+// ?popup=preview shows the card at once on any screen for the owner; no analytics, no storage writes, and its Call button is inert (href #) so TrackClicks sends nothing.
+function isPreview() {
+  return new URLSearchParams(window.location.search).get('popup') === 'preview'
 }
 
 function menuOpen() {
@@ -74,6 +97,9 @@ export default function CallPopup() {
   const pathname = usePathname()
   const [shown, setShown] = useState<Shown | null>(null)
   const [suspended, setSuspended] = useState(false)
+  const [preview, setPreview] = useState(false)
+  const [copied, setCopied] = useState(false)
+  const [canCopy, setCanCopy] = useState(false)
   const cardRef = useRef<HTMLElement>(null)
   const shownAt = useRef(0)
   const recorded = useRef(false)
@@ -84,7 +110,7 @@ export default function CallPopup() {
   // Any tel: tap anywhere (sticky bar, page, popup) silences the popup for 30 days.
   useEffect(() => {
     const onClick = (e: MouseEvent) => {
-      if ((e.target as Element | null)?.closest?.('a[href^="tel:"]')) write('local', CALL_KEY, String(Date.now()))
+      if (!isPreview() && (e.target as Element | null)?.closest?.('a[href^="tel:"]')) write('local', CALL_KEY, String(Date.now()))
     }
     document.addEventListener('click', onClick)
     return () => document.removeEventListener('click', onClick)
@@ -93,6 +119,13 @@ export default function CallPopup() {
   // Trigger engine: counts active time, then waits for a quiet, unobstructed moment.
   useEffect(() => {
     const path = pathname.replace(/\/$/, '') || '/'
+    if (isPreview()) {
+      let text = ''
+      try { text = getSalonStatus(new Date())?.text ?? '' } catch {}
+      setPreview(true)
+      setShown({ trigger: 'services_menu', activeSeconds: 0, text, path, device: deviceOf() })
+      return
+    }
     if (finished.current || (path !== '/' && path !== '/services') || !deviceOk() || !cooledDown()) return
 
     let active = 0
@@ -114,8 +147,8 @@ export default function CallPopup() {
       maxDepth = Math.max(maxDepth, (window.scrollY + window.innerHeight) / doc.scrollHeight)
     }
     const events: [string, () => void][] = [
-      ['scroll', onScroll], ['touchstart', onMotion], ['touchmove', onMotion],
-      ['keydown', onInput], ['pointerdown', onInput],
+      ['scroll', onScroll], ['wheel', onMotion], ['touchstart', onMotion], ['touchmove', onMotion],
+      ['keydown', onInput], ['pointerdown', onInput], ['mousemove', onInput],
     ]
 
     const observer = new IntersectionObserver(
@@ -141,7 +174,7 @@ export default function CallPopup() {
       if (!status || !status.open) return false
       stop()
       finished.current = true
-      setShown({ trigger, activeSeconds: Math.round(active), text: status.text, path })
+      setShown({ trigger, activeSeconds: Math.round(active), text: status.text, path, device: deviceOf() })
       return true
     }
 
@@ -188,25 +221,30 @@ export default function CallPopup() {
   const close = useCallback((method: 'close' | 'not_now' | 'escape') => {
     const card = cardRef.current
     const focusInside = Boolean(card && card.contains(document.activeElement))
+    if (preview) {
+      setShown(null)
+      return
+    }
     if (!recorded.current || closed.current) return
     closed.current = true
     write('local', DISMISSED_KEY, String(Date.now()))
     track('call_popup_dismiss', {
       trigger: trigger.current,
       method,
+      device: shown?.device ?? deviceOf(),
       seconds_visible: Math.round((Date.now() - shownAt.current) / 1000),
     })
     setShown(null)
-    if (focusInside) document.querySelector<HTMLElement>('.call-bar a')?.focus()
-  }, [])
+    if (focusInside) document.querySelector<HTMLElement>(deviceOf() === 'phone' ? '.call-bar a' : 'header a')?.focus()
+  }, [preview, shown])
 
   // On show: reject a card that is too tall, otherwise record it, reserve scroll room and fire call_popup_shown.
   useEffect(() => {
     if (!shown) return
     const card = cardRef.current
     if (!card) return
-    if (!recorded.current) {
-      if (card.offsetHeight > window.innerHeight * 0.25) {
+    if (!recorded.current && !preview) {
+      if (card.offsetHeight > window.innerHeight * (shown.device === 'phone' ? 0.25 : 0.4)) {
         setShown(null)
         return
       }
@@ -215,7 +253,7 @@ export default function CallPopup() {
       shownAt.current = Date.now()
       write('session', SESSION_KEY, '1')
       write('local', SHOWN_KEY, String(shownAt.current))
-      track('call_popup_shown', { trigger: shown.trigger, active_seconds: shown.activeSeconds, open_state: 'open' })
+      track('call_popup_shown', { device: shown.device, trigger: shown.trigger, active_seconds: shown.activeSeconds, open_state: 'open' })
     }
     const root = document.documentElement
     root.style.setProperty('--popup-h', `${card.offsetHeight + 8}px`)
@@ -224,7 +262,7 @@ export default function CallPopup() {
       root.style.removeProperty('--popup-h')
       document.body.classList.remove('has-call-popup')
     }
-  }, [shown])
+  }, [shown, preview])
 
   // Route change closes it silently; it never returns this session.
   useEffect(() => {
@@ -234,7 +272,7 @@ export default function CallPopup() {
   // Escape, and hide (not dismiss) while the bar is hidden or the mobile menu is open.
   useEffect(() => {
     if (!shown) return
-    const sync = () => setSuspended(Boolean(document.querySelector('.call-bar.is-hidden')) || menuOpen())
+    const sync = () => setSuspended(!preview && ((shown.device === 'phone' && Boolean(document.querySelector('.call-bar.is-hidden'))) || menuOpen()))
     const onKey = (e: KeyboardEvent) => {
       if (e.key !== 'Escape' || cardRef.current?.classList.contains('is-suspended')) return
       e.preventDefault()
@@ -248,12 +286,27 @@ export default function CallPopup() {
       mo.disconnect()
       document.removeEventListener('keydown', onKey)
     }
-  }, [shown, close])
+  }, [shown, close, preview])
+
+  useEffect(() => {
+    setCanCopy(Boolean(navigator.clipboard?.writeText))
+  }, [])
+
+  const copyNumber = () => {
+    navigator.clipboard.writeText(salon.phone).then(() => {
+      setCopied(true)
+      setTimeout(() => setCopied(false), 2000)
+      if (!preview) {
+        write('local', CALL_KEY, String(Date.now()))
+        track('call_popup_copy', { device: shown?.device ?? 'desktop' })
+      }
+    }, () => setCanCopy(false))
+  }
 
   if (!shown) return null
 
   return (
-    <section ref={cardRef} className={suspended ? 'call-popup is-suspended' : 'call-popup'} role="region" aria-label="Call us">
+    <section ref={cardRef} className={'call-popup' + (shown.device === 'desktop' ? ' is-desktop' : '') + (suspended ? ' is-suspended' : '') + (preview ? ' is-preview' : '')} role="region" aria-label="Call us">
       <div className="call-popup-head">
         <h2 className="call-popup-title">Ready to book?</h2>
         <button type="button" className="call-popup-close" aria-label="Close" onClick={() => close('close')}>
@@ -262,11 +315,15 @@ export default function CallPopup() {
           </svg>
         </button>
       </div>
-      <p className="call-popup-text">Walk-ins welcome. Call to book. {shown.text}.</p>
+      <p className="call-popup-text">Walk-ins welcome. Call to book.{shown.text ? ` ${shown.text}.` : ''}</p>
       <div className="call-popup-actions">
-        <a className="button button-primary" href={salon.phoneHref} data-placement="call_popup">Call {salon.phone}</a>
+        <a className="button button-primary" href={preview ? '#' : salon.phoneHref} data-placement="call_popup" onClick={preview ? (e) => e.preventDefault() : undefined}>Call {salon.phone}</a>
+        {shown.device === 'desktop' && canCopy ? (
+          <button type="button" className="button button-outline call-popup-copy" onClick={copyNumber}>{copied ? 'Copied' : 'Copy number'}</button>
+        ) : null}
         <button type="button" className="call-popup-later" onClick={() => close('not_now')}>Not now</button>
       </div>
+      <span className="visually-hidden" role="status">{copied ? 'Number copied' : ''}</span>
     </section>
   )
 }
