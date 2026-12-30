@@ -4,11 +4,11 @@ import { salon } from '@/constant/salon'
 import OpenStatus from '../componets/OpenStatus'
 import HolidayClosures from '../componets/HolidayClosures'
 import WhenYouCall from '../componets/WhenYouCall'
-import FindUs from '../componets/FindUs'
+import FindUs, { BoldRightOf } from '../componets/FindUs'
 import CallDirections from '../componets/CallDirections'
 
 const pageTitle = 'Hours & Directions | Nail Salon in Brightwaters, NY'
-const pageDescription = 'Visit Unique Nail Spa at 7 N Windsor Ave, Brightwaters, NY 11718, next to Brightwaters Village Deli. Open daily, walk-ins welcome. Call (631) 968-1888.'
+const pageDescription = 'Find us at 7 N Windsor Ave, Brightwaters, just right of Brightwaters Village Deli. Open daily, walk-ins welcome. Call (631) 968-1888.'
 
 export const metadata: Metadata = {
   title: pageTitle,
@@ -28,10 +28,11 @@ export default function Contact() {
         <p>Call us or stop by. We’re happy to answer questions about a service.</p>
         <OpenStatus />
         <CallDirections placement="contact_top" />
+        <p className="next-to"><BoldRightOf text={salon.findUs.nextTo} /></p>
       </section>
       <section className="contact-grid" aria-label="Salon information">
         <div className="contact-card">
-          <div>
+          <div id="find-us">
             <h2>Find us</h2>
             <address>{salon.address}<br />{salon.cityLine}</address>
             <FindUs showLead />
