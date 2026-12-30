@@ -48,7 +48,7 @@ export const salon = {
   facebook: 'https://www.facebook.com/UniqueNail7N/',
   findUs: {
     photo: {
-      src: '/store/storefront-own.jpg',
+      src: '/store/storefront-own-2.jpg',
       width: 1230,
       height: 1040,
       alt: 'Cream storefront with a dark shingle roof, a white sign with red letters reading Unique Nail & Spa, a black glass door with the number 7, and a wooden planter on each side.',
