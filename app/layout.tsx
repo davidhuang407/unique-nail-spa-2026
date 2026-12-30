@@ -3,6 +3,7 @@ import SiteMetrics from './componets/SiteMetrics'
 import Header from './componets/header'
 import Footer from './componets/Footer'
 import CallBar from './componets/CallBar'
+import CallPopup from './componets/CallPopup'
 import { salon } from '@/constant/salon'
 import { GoogleTagManager } from '@next/third-parties/google'
 import TrackClicks from './componets/TrackClicks'
@@ -39,6 +40,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <main id="main-content" tabIndex={-1}>{children}</main>
         <Footer />
         <CallBar />
+        <CallPopup />
         <SiteMetrics />
         <TrackClicks />
       </body>

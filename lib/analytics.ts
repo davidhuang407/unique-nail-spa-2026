@@ -8,6 +8,8 @@ export type TrackEvent =
   | 'gallery_open'
   | 'review_nav'
   | 'social_click'
+  | 'call_popup_shown'
+  | 'call_popup_dismiss'
 
 declare global {
   interface Window {
