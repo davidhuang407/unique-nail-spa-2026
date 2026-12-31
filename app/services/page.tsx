@@ -4,6 +4,7 @@ import Image from 'next/image'
 import { manicureService, mostPopular, nails, pedicureService1, pedicureService2, waxing1, waxing2 } from '@/constant/constant'
 import Prices from '@/app/componets/Prices'
 import BookBlock from '@/app/componets/BookBlock'
+import GiftCard from '@/app/componets/GiftCard'
 
 const pageTitle = 'Nail Salon Services & Prices in Brightwaters, NY'
 const pageDescription = 'Manicure, spa pedicure, gel, dip powder and acrylic nail prices at Unique Nail Spa, a nail salon at 7 N Windsor Ave in Brightwaters, NY. Walk-ins welcome.'
@@ -57,6 +58,7 @@ export default function Services() {
             </div>
           </section>
         ))}
+        <GiftCard id="gift-cards" placement="gift_cards" />
       </div>
       <BookBlock variant="full" placement="services_bottom" bottom />
     </div>

@@ -568,3 +568,7 @@ html:has(.call-popup[open]) { overflow: hidden; scrollbar-gutter: stable; }
 @media (prefers-reduced-motion: reduce) { .hero-slide { transition: none; } }
 
 .next-to strong, .find-us-lead strong, .find-us-text strong { font-weight: 700; color: var(--ink); }
+
+.gift-line { margin: 1rem 0 0; }
+.gift-line .text-link { display: inline-flex; align-items: center; min-height: 2.75rem; }
+.gift-page { padding-bottom: clamp(2.5rem, 7vw, 4.5rem); }
