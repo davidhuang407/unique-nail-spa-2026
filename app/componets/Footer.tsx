@@ -18,7 +18,7 @@ export default function Footer() {
           <h2>Explore</h2>
           <nav className="footer-links" aria-label="Footer navigation">
             {navigation.map(({ href, label }) => <Link key={href} href={href}>{label}</Link>)}
-            <Link href="/services#gift-cards">Gift cards</Link>
+            <Link href="/services#gift-cards" data-placement="footer_gift_card">Gift cards</Link>
           </nav>
         </div>
         <div>

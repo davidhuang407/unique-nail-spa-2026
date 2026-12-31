@@ -5,6 +5,7 @@ import OpenStatus from './componets/OpenStatus'
 import RatingLine from './componets/RatingLine'
 import HolidayClosures from './componets/HolidayClosures'
 import WhenYouCall from './componets/WhenYouCall'
+import GiftCard from './componets/GiftCard'
 import { BoldRightOf, FindUsCue, FindUsPhoto, FindUsText } from './componets/FindUs'
 import Prices from './componets/Prices'
 import HeroSlides from './componets/HeroSlides'
@@ -63,9 +64,10 @@ export default function Home() {
             <Prices services={mostPopular} />
             <Link className="text-link popular-link" href="/services">See full menu &amp; prices</Link>
           </div>
-          <p className="gift-line"><Link className="text-link" href="/services#gift-cards">Gift cards: buy in the salon</Link></p>
         </section>
       ) : null}
+
+      <GiftCard variant="home" placement="home_gift_card" />
 
       <section className="section shell review-band" aria-labelledby="review-title">
         <h2 className="eyebrow" id="review-title">Kind words from our clients</h2>
