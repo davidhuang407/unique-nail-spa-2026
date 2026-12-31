@@ -65,6 +65,8 @@ export const salon = {
   },
   // Google rating as of the owner's listing (conversion-audit 2026-12). Delete to hide it on the site.
   rating: { value: 4.2, count: 81 },
+  // Gift cards: set noExpiry to true ONLY after the owner confirms the salon will honor every certificate, however old.
+  giftCards: { noExpiry: false },
   hours: [
     { days: 'Monday–Saturday', times: displayHours(salonBusinessHours.weekday) },
     { days: 'Sunday', times: displayHours(salonBusinessHours.sunday) },

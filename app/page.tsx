@@ -63,7 +63,7 @@ export default function Home() {
             <Prices services={mostPopular} />
             <Link className="text-link popular-link" href="/services">See full menu &amp; prices</Link>
           </div>
-          <p className="gift-line"><Link className="text-link" href="/services#gift-cards">Gift cards available</Link></p>
+          <p className="gift-line"><Link className="text-link" href="/services#gift-cards">Gift cards: buy in the salon</Link></p>
         </section>
       ) : null}
 
