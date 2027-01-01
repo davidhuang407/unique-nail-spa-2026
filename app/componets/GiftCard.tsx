@@ -14,7 +14,7 @@ export default function GiftCard({ id, placement, heading = 'Gift cards', varian
             <p className="eyebrow">Gift cards</p>
             <h2 id="home-gift-title">Give a gift card.</h2>
             <ul>
-              <li>Paper gift certificates</li>
+              <li>Gift certificates</li>
               <li>Any amount</li>
               <li>Good for any service</li>
               <li>Buy one in the salon</li>
@@ -33,7 +33,7 @@ export default function GiftCard({ id, placement, heading = 'Gift cards', varian
     <section id={id} className="menu-section no-photo gift-card" aria-labelledby={titleId} data-placement={placement}>
       <div className="menu-copy">
         <h2 id={titleId}>{heading}</h2>
-        <p>Gift cards are paper gift certificates, in any amount, good for any service. Buy one in the salon.</p>
+        <p>Gift cards are gift certificates, in any amount, good for any service. Buy one in the salon.</p>
         {salon.giftCards.noExpiry ? <p>Gift cards do not expire.</p> : null}
         <OpenStatus />
         <p className="next-to"><BoldRightOf text={salon.findUs.nextTo} /></p>
